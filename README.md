@@ -86,3 +86,9 @@ GitHub Actions runs the suite on Python 3.11 and 3.12 for pushes and pull reques
 
 ## License
 MIT. See [LICENSE](LICENSE).
+
+## Design decisions
+
+Use bounded retries and explicit timeouts to keep individual checks from waiting indefinitely. SQLite provides simple local history without a separate database service.
+
+A single CLI run does not provide scheduling or alert delivery. For production, add a scheduler, authenticated alert integration, service metrics and a circuit breaker with tested recovery behavior.
